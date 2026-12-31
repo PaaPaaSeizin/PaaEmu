@@ -796,26 +796,7 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
   background:repeating-linear-gradient(90deg,transparent 0 159px,rgba(255,255,255,.045) 159px 160px)}
 .light.beams::before,.paper.beams::before{background:repeating-linear-gradient(90deg,transparent 0 159px,rgba(0,0,0,.045) 159px 160px)}
 
-/* reduced motion: unpin everything, show all content */
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  .pin{height:auto !important}
-  .pin-sticky{position:static;height:auto;min-height:0;padding-top:calc(var(--nav-h) + 48px);padding-bottom:64px}
-  .reveal{opacity:1;transform:none;filter:none;transition:none}
-  .hero-cap{position:static;opacity:1 !important;padding:6px 24px}
-  .hero-head{position:static;padding-top:calc(var(--nav-h) + 24px)}
-  .hero-stage{position:static;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;transform:none !important;padding:0 24px}
-  .hero-captions{position:static;height:auto;width:100%;max-width:680px;margin:32px auto 0}
-  .hero-cap{width:100%}
-  .hero-cap b,.hero-cap span{max-width:100%;border-radius:20px}
-  .scroll-hint{display:none}
-  .hero-device-wrap{margin-top:32px}
-  #heroDevice{transform:translateX(-50%) !important}
-  .sep-label,.sep-msg{opacity:1 !important}
-  .boot-steps li{opacity:1}
-  .layer-boot .boot-spin{animation:none}
-  .scroll-hint i{animation:none}
-}
+/* intro page: always animate, ignore OS reduced-motion */
 @media(max-width:760px){
   nav{-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px)}
   .dock{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -1108,7 +1089,7 @@ document.querySelectorAll("[data-dl]").forEach(function(a){
   });
 });
 
-var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var reduced = false; /* always animate on the intro page */
 var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
