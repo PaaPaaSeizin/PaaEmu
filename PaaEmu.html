@@ -1466,16 +1466,27 @@ function camShape(el,disp){
  else if(disp.camera==='bezel'){top=null;}
  return {w,h,top};
 }
-function placeFoldCam(el,disp,baseX,baseY,dispW,bezelTop,frontZ){
+function placeFoldCam(el,disp,baseX,baseY,dispW,bezelTop,frontZ,rot){
  if(!el)return;
  if(disp.camera==='none'){el.style.display='none';return;}
  const s=camShape(el,disp);
  const frac=disp.cameraPos==='left'?0.14:disp.cameraPos==='right'?0.86:0.5;
- const cx=baseX+dispW*frac+clamp(disp.cameraX==null?0:disp.cameraX,-160,160);
+ const camX=clamp(disp.cameraX==null?0:disp.cameraX,-160,160);
+ const edge=s.top==null?-Math.round(bezelTop/2+s.h/2):s.top;
  el.style.display='block';el.style.width=s.w+'px';el.style.height=s.h+'px';
- el.style.left=(cx-s.w/2)+'px';
- el.style.top=(s.top==null?baseY-bezelTop/2-s.h/2:baseY+s.top)+'px';
- el.style.transform='translateZ('+(frontZ+1)+'px)';
+ /* 非折りたたみと同じ回転対応。90°で上辺→左辺、270°で上辺→右辺 */
+ if(rot===90){el.style.left=(baseX+edge+(s.h-s.w)/2)+'px';
+  el.style.top=(baseY+disp.height*(1-frac)-s.h/2-camX)+'px';
+  el.style.transform='translateZ('+(frontZ+1)+'px) rotate(-90deg)';}
+ else if(rot===270){el.style.left=(baseX+dispW-edge-(s.h+s.w)/2)+'px';
+  el.style.top=(baseY+disp.height*frac-s.h/2+camX)+'px';
+  el.style.transform='translateZ('+(frontZ+1)+'px) rotate(90deg)';}
+ else if(rot===180){el.style.left=(baseX+dispW*(1-frac)-s.w/2-camX)+'px';
+  el.style.top=(baseY+disp.height-s.h-edge)+'px';
+  el.style.transform='translateZ('+(frontZ+1)+'px) rotate(180deg)';}
+ else{el.style.left=(baseX+dispW*frac-s.w/2+camX)+'px';
+  el.style.top=(baseY+edge)+'px';
+  el.style.transform='translateZ('+(frontZ+1)+'px)';}
 }
 function foldPose(angle){
  /* 参考サイトの姿勢: カメラは固定で、開閉するのはヒンジだけ。
@@ -1659,7 +1670,7 @@ function renderDevice(angleOverride){
   /* カメラは使用中画面のものだけ、ゲスト層ローカル座標で出す */
   $('fold-left-cam').style.display='none';$('fold-sub-cam').style.display='none';
   const actDisp=d.activeDisplay==='sub'?sub:main;
-  placeFoldCam($('camera'),actDisp,0,0,actDisp.width,d.activeDisplay==='sub'?g.subTop:g.mainTop,0);
+  placeFoldCam($('camera'),actDisp,0,0,actDisp.width,d.activeDisplay==='sub'?g.subTop:g.mainTop,0,rot);
   layoutGuest(d,g,angle,mainY,subX,subY,fitScale);
   /* 物理ボタン: 右パネル側面（厚みの面）に付く。アクションは左パネル外側 */
   layoutFoldButtons(d,g,angle);
@@ -1740,8 +1751,11 @@ function renderDevice(angleOverride){
   cam.style.width=w+'px';cam.style.height=h+'px';cam.style.transform='';
   if(rot===0){cam.style.left=(d.width*camFrac-w/2+camX)+'px';cam.style.top=edgeInset+'px';}
   else if(rot===180){cam.style.left=(d.width*(1-camFrac)-w/2-camX)+'px';cam.style.top=(d.height-h-edgeInset)+'px';cam.style.transform='rotate(180deg)';}
-  else if(rot===90){cam.style.left=(edgeInset+(h-w)/2)+'px';cam.style.top=(d.height*camFrac-h/2+camX)+'px';cam.style.transform='rotate(90deg)';}
-  else{cam.style.left=(d.width-edgeInset-(h+w)/2)+'px';cam.style.top=(d.height*(1-camFrac)-h/2-camX)+'px';cam.style.transform='rotate(-90deg)';}};
+  /* 回転方向は物理ボタン配置と合わせる。90°=筐体を反時計回り（上辺→左辺）、
+     270°=時計回り（上辺→右辺）。ノッチの開口は画面内側を向く。
+     横位置は回転で反転する側がある。中心は要素中心で回るので h/2 で取る */
+  else if(rot===90){cam.style.left=(edgeInset+(h-w)/2)+'px';cam.style.top=(d.height*(1-camFrac)-h/2-camX)+'px';cam.style.transform='rotate(-90deg)';}
+  else{cam.style.left=(d.width-edgeInset-(h+w)/2)+'px';cam.style.top=(d.height*camFrac-h/2+camX)+'px';cam.style.transform='rotate(90deg)';}};
  const camSize=clamp(d.cameraSize||20,8,60),camOff=d.cameraOffset==null?12:clamp(d.cameraOffset,0,60);
  if(d.camera==='bezel'){cam.style.clipPath='none';cam.style.borderRadius='50%';
   camCenter(camSize,camSize,-Math.round(bezelTop/2+camSize/2));}
