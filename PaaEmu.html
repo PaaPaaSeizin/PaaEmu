@@ -3131,6 +3131,8 @@ $('hinge-angle').onchange=e=>{setHinge(Number(e.target.value),true);sendDeviceTh
      if(!hardwareChangeGuard('プリセット適用'))return;
      cfg.custom=Object.assign(structuredClone(DEFAULT_CUSTOM),x,{id:'custom'});
      cfg.custom.cameraX=clamp(cfg.custom.cameraX==null?0:cfg.custom.cameraX,-160,160);
+     if(x.bezelColor)cfg.settings.bezelColor=x.bezelColor;
+     if(x.navButtons)cfg.settings.navButtons=Object.assign({show:false,order:'back-home-recents'},x.navButtons);
      cfg.deviceId='custom';delete $('custom-box').dataset.dirtyMachine;saveCfg();syncPanel(true);renderDevice();sendDevice();
      if(liveEditModeEnabled()&&Power.state!=='off'){
       log('プリセットを適用: '+x.model+' '+x.name+'。電源を切らずに編集モードのため、OS自動割り振りは行いません');
