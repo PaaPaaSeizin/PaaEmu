@@ -42,7 +42,7 @@ details.card>div{padding:0 13px 13px}
 #power-hint b{color:var(--text)}
 /* ===== デバイス枠：OS描画は .screen の中だけ。z-index はここで固定 ===== */
 #sizer{position:relative;flex:none;transition:width .45s cubic-bezier(.32,.72,.24,1),height .45s cubic-bezier(.32,.72,.24,1)}
-#device{position:absolute;left:0;top:0;transform-origin:0 0;isolation:isolate;transition:width .45s cubic-bezier(.32,.72,.24,1),height .45s cubic-bezier(.32,.72,.24,1),transform .45s cubic-bezier(.32,.72,.24,1)}
+#device{position:absolute;left:0;top:0;transform-origin:0 0;isolation:isolate;transition:left .45s cubic-bezier(.32,.72,.24,1),top .45s cubic-bezier(.32,.72,.24,1),width .45s cubic-bezier(.32,.72,.24,1),height .45s cubic-bezier(.32,.72,.24,1),transform .45s cubic-bezier(.32,.72,.24,1)}
 .side-btn{position:absolute;z-index:1;background:linear-gradient(90deg,#4a5468,#1a1f2a);border:0;border-radius:4px;padding:0;touch-action:none;box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);transition:left .45s cubic-bezier(.32,.72,.24,1),top .45s cubic-bezier(.32,.72,.24,1),width .45s,height .45s}
 .side-btn:active,.side-btn.held{background:linear-gradient(90deg,#6b7a96,#232a38)}
 #frame-body{position:absolute;inset:0;z-index:2;border-radius:var(--frame-radius);background:linear-gradient(145deg,#454e61,#11141b 38%,#2a3040 72%,#0b0e14);box-shadow:0 34px 90px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 0 3px rgba(0,0,0,.55)}
@@ -1686,27 +1686,37 @@ function renderDevice(angleOverride){
  $('fold-right-back').style.display='none';$('fold-right-rail').style.display='none';
  el.querySelectorAll('[data-redge]').forEach(e=>e.style.display='none');
  sizer.style.transition='';
- const fw=d.width+bezel*2,fh=d.height+bezelTop+bezelBottom;
+ /* 回転は本体そのものを回す。ベゼル・ボタン・カメラは筐体についてくる。
+    OS画面だけは横向き寸法で正立させて追従させる */
+ const ow=rot===90||rot===270?d.height:d.width,oh=rot===90||rot===270?d.width:d.height;
+ const fw0=ow+bezel*2,fh0=oh+bezelTop+bezelBottom;
+ const fw=rot===90||rot===270?fh0:fw0,fh=rot===90||rot===270?fw0:fh0;
+ const bz=rot===90?{l:bezelTop,t:bezel}
+  :rot===270?{l:bezelBottom,t:bezel}
+  :rot===180?{l:bezel,t:bezelBottom}
+  :{l:bezel,t:bezelTop};
  let scale=cfg.zoom==='fit'?Math.min(availW/fw,availH/fh,1.6):Number(cfg.zoom)||1;
  sizer.style.width=(fw*scale)+'px';sizer.style.height=(fh*scale)+'px';
  model.style.width=fw+'px';model.style.height=fh+'px';
  model.style.marginLeft=(-fw/2)+'px';model.style.marginTop=(-fh/2)+'px';
  model.style.transform='scale('+scale+')';
- el.style.left='0';el.style.top='0';
- el.style.width=fw+'px';el.style.height=fh+'px';el.style.transform='none';
+ el.style.left=((fw-fw0)/2)+'px';el.style.top=((fh-fh0)/2)+'px';
+ el.style.width=fw0+'px';el.style.height=fh0+'px';
+ el.style.transformOrigin='50% 50%';
+ el.style.transform=rot===90?'rotate(-90deg)':rot===270?'rotate(90deg)':rot===180?'rotate(180deg)':'none';
  el.style.setProperty('--frame-radius',(d.radius+bezel)+'px');
  el.style.setProperty('--screen-radius',d.radius+'px');
  const fb=$('frame-body');fb.style.left='0';fb.style.width='';fb.style.clipPath='none';
  fb.style.borderRadius='';fb.style.transform='';
  screen.style.left=bezel+'px';screen.style.top=bezelTop+'px';
- screen.style.width=d.width+'px';screen.style.height=d.height+'px';
+ screen.style.width=ow+'px';screen.style.height=oh+'px';
  screen.style.borderRadius='';screen.style.clipPath='none';screen.style.transform='';
  const guest=$('guest-layer');guestDisplay=null;
- guest.style.transition='none';guest.style.filter='';guest.style.clipPath='none';guest.style.opacity='';
+ guest.style.transition='width .45s cubic-bezier(.32,.72,.24,1),height .45s cubic-bezier(.32,.72,.24,1),transform .45s cubic-bezier(.32,.72,.24,1)';guest.style.filter='';guest.style.clipPath='none';guest.style.opacity='';
  $('fold-crease').style.display='none';$('fold-touch').style.display='none';
  guest.style.width=d.width+'px';guest.style.height=d.height+'px';setGuestPad(0,d.height);
  guest.style.borderRadius=d.radius+'px';
- guest.style.transform='translate3d('+bezel+'px,'+bezelTop+'px,0.6px)';
+ guest.style.transform='translate3d('+bz.l+'px,'+bz.t+'px,0.6px)';
  const frame=$('os-frame');
  frame.style.left='0';frame.style.width='100%';
  $('frame-edge').style.clipPath='none';$('frame-edge').style.borderRadius='';$('frame-edge').style.transform='';
@@ -1716,31 +1726,29 @@ function renderDevice(angleOverride){
  const place=(id,side,pos,len)=>{const b=$(id);if(b.parentElement!==el)el.appendChild(b);
   b.style.display='block';b.dataset.side=side;b.style.transform='';b.classList.remove('fold-side-btn');
   if(side==='left'||side==='right'){b.style.width=bw+'px';b.style.height=len+'px';b.style.top=pos+'px';
-   b.style.left=side==='left'?(-16)+'px':(fw-6)+'px';}
+   b.style.left=side==='left'?(-16)+'px':(fw0-6)+'px';}
   else{b.style.height=bw+'px';b.style.width=len+'px';b.style.left=pos+'px';
-   b.style.top=side==='top'?(-16)+'px':(fh-6)+'px';}};
+   b.style.top=side==='top'?(-16)+'px':(fh0-6)+'px';}};
  const hideBtn=id=>{$(id).style.display='none';};
  if(d.type==='tv'||d.type==='desktop'){
   hideBtn('side-action');hideBtn('side-vol-up');hideBtn('side-vol-down');
-  place('side-power','bottom',Math.round(fw*.88),90);
+  place('side-power','bottom',Math.round(fw0*.88),90);
  }else if(d.type==='watch'){
   hideBtn('side-vol-up');hideBtn('side-vol-down');
-  place('side-action','right',Math.round(fh*.30),54);
-  place('side-power','right',Math.round(fh*.52),84);
- }else if(rot===0){place('side-action','left',Math.round(fh*.15),64);place('side-vol-up','right',Math.round(fh*.16),84);
-  place('side-vol-down','right',Math.round(fh*.16)+94,84);place('side-power','right',Math.round(fh*.16)+198,112);}
- else if(rot===180){place('side-action','right',Math.round(fh*.76),64);place('side-vol-up','left',Math.round(fh*.72),84);
-  place('side-vol-down','left',Math.round(fh*.72)-94,84);place('side-power','left',Math.round(fh*.72)-198,112);}
- else if(rot===90){place('side-action','bottom',Math.round(fw*.14),64);place('side-vol-up','top',Math.round(fw*.58),84);
-  place('side-vol-down','top',Math.round(fw*.58)+94,84);place('side-power','top',Math.round(fw*.58)+198,112);}
- else{place('side-action','top',Math.round(fw*.78),64);place('side-vol-up','bottom',Math.round(fw*.34),84);
-  place('side-vol-down','bottom',Math.round(fw*.34)-94,84);place('side-power','bottom',Math.round(fw*.34)-198,112);}
+  place('side-action','right',Math.round(fh0*.30),54);
+  place('side-power','right',Math.round(fh0*.52),84);
+ }else{
+  place('side-action','left',Math.round(fh0*.15),64);
+  place('side-vol-up','right',Math.round(fh0*.16),84);
+  place('side-vol-down','right',Math.round(fh0*.16)+94,84);
+  place('side-power','right',Math.round(fh0*.16)+198,112);
+ }
  if(cfg.deviceId==='custom'&&cfg.custom.buttons&&d.type!=='tv'&&d.type!=='desktop'&&d.type!=='watch'){
   const map={power:'side-power',volup:'side-vol-up',voldown:'side-vol-down',action:'side-action'};
   Object.keys(map).forEach(k=>{const b=cfg.custom.buttons[k];if(!b)return;
    if(b.show===false){hideBtn(map[k]);return;}
    const side=b.side||'right';
-   const along=(side==='left'||side==='right')?fh:fw;
+   const along=(side==='left'||side==='right')?fh0:fw0;
    place(map[k],side,Math.round(along*clamp(b.pos==null?16:b.pos,0,95)/100),clamp(b.len||84,24,220));});
  }
  /* カメラ：#screen の内側座標で正確に中央。回転時は辺の中央へ回る */
