@@ -498,14 +498,13 @@ section.paper{background:var(--paper)}
         <h2>電源ボタンの長押しから<br>起動する</h2>
         <p class="lede">最初は電源OFFです。長押しするとUEFI画面が3秒出て、そのあとOSが起動します。</p>
         <ol class="boot-steps" id="bootSteps">
-          <li data-step="0"><span class="num">1</span><div><b>電源OFF</b><span>開いた直後は真っ黒です。</span></div></li>
+          <li data-step="0"><span class="num">1</span><div><b>電源OFF</b></div></li>
           <li data-step="1"><span class="num">2</span><div><b>電源を長押し</b><span>単押しはスリープです。</span></div></li>
           <li data-step="2"><span class="num">3</span><div><b>UEFI画面</b><span>最初の3秒間に電源ボタンを押すと設定が開きます。</span></div></li>
           <li data-step="3"><span class="num">4</span><div><b>OSの起動画面</b><span>起動画面はOSが出します。OSが入っていないと案内が出ます。</span></div></li>
           <li data-step="4"><span class="num">5</span><div><b>ロック画面</b><span>起動直後もスリープ復帰後もロック画面です。</span></div></li>
           <li data-step="5"><span class="num">6</span><div><b>ホーム</b><span>ロックを解除するとホーム画面になります。</span></div></li>
         </ol>
-        <p class="boot-note">再起動はエミュレーターごとの再起動です。</p>
       </div>
       <div class="boot-device-wrap">
         <div class="boot-device-scale" id="bootDeviceScale">
@@ -673,9 +672,7 @@ section.paper{background:var(--paper)}
     </div>
     <ul class="morph-specs">
       <li>ノッチ / パンチホール設定</li>
-      <li>DPIで密度が変わる</li>
       <li>画面回転</li>
-      <li>セーフエリアは通常0</li>
     </ul>
   </div>
 </section>
@@ -737,7 +734,7 @@ section.paper{background:var(--paper)}
 }
 
 /* delivery flow */
-.flow{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.flow{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .flow-step{border-radius:24px;background:#fff;border:1px solid var(--line-l);padding:28px;position:relative}
 .flow-step .f-num{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink3)}
 .flow-step h3{font-size:18px;letter-spacing:-.01em;margin:14px 0 8px}
@@ -879,7 +876,6 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
         <ul>
           <li>起動中に読み込んで壁紙などを先に用意する</li>
           <li>OS側の使い方は仮想ストレージと同じ</li>
-          <li>対応ブラウザでのみ使える</li>
         </ul>
       </div>
     </div>
@@ -903,24 +899,13 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
       <article class="flow-step reveal d1">
         <p class="f-num">02</p>
         <h3>OSが自動で決まる</h3>
-        <p>モデルに合った <code>os.zip</code> を取得します。なければ <code>Generic</code> を使います。</p>
+        <p>モデルに合った <code>os.zip</code> を取得します。</p>
       </article>
       <article class="flow-step reveal d2">
         <p class="f-num">03</p>
         <h3>アップデート確認</h3>
         <p>自動アップデートは最初からONです。</p>
       </article>
-      <article class="flow-step reveal d3">
-        <p class="f-num">04</p>
-        <h3>自分で入れたOSはそのまま</h3>
-        <p>自分で選んだOSはアップデートで置き換わりません。</p>
-      </article>
-    </div>
-    <div class="flow-note">
-      <div class="dia-box reveal">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 11.5 2.2 2.2L15.5 9.4"/></svg>従来方式も使える</h3>
-        <p>機種とOSが一体の従来方式も残っています。アップデートは方式ごとに分かれています。</p>
-      </div>
     </div>
   </div>
 </section>
@@ -972,8 +957,6 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
         <ul class="vm-list">
           <li><b>複数管理</b> — 機種の違うマシンを並べて持てます</li>
           <li><b>構成の書き出し / 読み込み</b> — 設定をファイルで保存して復元できます</li>
-          <li><b>起動中の変更は電源OFF後に反映</b> — 機種やストレージ方式の切り替えは電源を切ってから行います</li>
-          <li><b>電源OFF時は音量も無反応</b> — 実機と同じです</li>
         </ul>
       </div>
     </div>
