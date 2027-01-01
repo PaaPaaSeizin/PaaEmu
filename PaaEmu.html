@@ -654,7 +654,7 @@ details.card>summary{min-height:44px;display:flex;align-items:center}
         <label class="f" for="c-network">ネットワーク</label>
         <select id="c-network"><option>5G / Wi-Fi 7</option><option>4G / Wi-Fi 6</option><option>Wi-Fiのみ</option><option>有線LAN</option><option>オフライン</option></select>
         <p class="hint">CPU・RAM・GPU・DPR・リフレッシュレートは機種情報としてOSへ渡ります（ブラウザの実性能は制限できません）。ストレージ容量は仮想ディスクの上限として実際に効きます。解像度はそのままOSの画面サイズになります。</p>
-        <button class="btn primary guide-main-btn" id="btn-apply-custom">この構成を使う</button>
+        <p class="hint">編集するとその場で反映されて自動で保存されます。</p><button class="btn primary guide-main-btn" id="btn-apply-custom">この構成を使う（自動保存済み）</button>
       </div>
     </details>
   </section>
@@ -3082,9 +3082,7 @@ $('hinge-angle').onchange=e=>{setHinge(Number(e.target.value),true);sendDeviceTh
  $('fold-hinge-gap').oninput=e=>{cfg.custom.hingeGap=clamp(Number(e.target.value),0,28);saveCfg();syncFoldUi();renderDevice();sendDevice();};
  document.querySelectorAll('[data-posture]').forEach(b=>b.onclick=()=>{
   animateHinge(b.dataset.posture==='closed'?0:b.dataset.posture==='half'?90:180);});
- $('btn-apply-custom').onclick=()=>{
-  if(!hardwareChangeGuard('カスタム構成の変更'))return;
-  cfg.custom={id:'custom',name:$('c-name').value||'カスタム機種',maker:$('c-maker').value||'Paa',model:$('c-model').value.trim()||'PAA-CUSTOM',type:$('c-type').value,
+ function readCustomConfig(){return {id:'custom',name:$('c-name').value||'カスタム機種',maker:$('c-maker').value||'Paa',model:$('c-model').value.trim()||'PAA-CUSTOM',type:$('c-type').value,
    width:clamp($('c-width').value,160,3840),height:clamp($('c-height').value,160,3840),
    dpr:clamp($('c-dpr').value,1,4),refreshRate:clamp($('c-refresh').value,30,240),
    radius:clamp($('c-radius').value,0,90),bezel:clamp($('c-bezel').value,0,40),camera:$('c-camera').value,
@@ -3100,8 +3098,20 @@ $('hinge-angle').onchange=e=>{setHinge(Number(e.target.value),true);sendDeviceTh
     show:$('btn-'+k+'-show').checked,side:$('btn-'+k+'-side').value,
     pos:clamp($('btn-'+k+'-pos').value,0,95),len:clamp($('btn-'+k+'-len').value,24,220)}])),
    thickness:clamp($('c-thickness').value,4,44),hingeGap:clamp($('c-hinge-gap').value,0,28),
-   foldDisplays:{main:readFoldDisplay('fm'),sub:readFoldDisplay('fs')}};
-  cfg.deviceId='custom';delete $('custom-box').dataset.dirtyMachine;saveCfg();syncPanel(true);renderDevice();sendDevice();
+   foldDisplays:{main:readFoldDisplay('fm'),sub:readFoldDisplay('fs')}};}
+ /* 構成編集は保存ボタンなしで即反映・即保存 */
+ let customApplyTimer=null;
+ function applyCustomRealtime(){
+  cfg.custom=readCustomConfig();cfg.deviceId='custom';
+  saveCfg();renderDevice();sendDevice();
+  const ds=$('device-select');if(ds&&ds.value!=='custom')ds.value='custom';
+ }
+ $('custom-box').addEventListener('input',e=>{
+  if(e.target.type==='number'&&e.target.value==='')return;
+  clearTimeout(customApplyTimer);customApplyTimer=setTimeout(applyCustomRealtime,120);});
+ $('custom-box').addEventListener('change',e=>{
+  clearTimeout(customApplyTimer);customApplyTimer=setTimeout(applyCustomRealtime,30);});
+ $('btn-apply-custom').onclick=()=>{applyCustomRealtime();
   log('カスタム構成を保存・反映: '+cfg.custom.width+'×'+cfg.custom.height+' / RAM '+cfg.custom.ramGB+'GB / '+cfg.custom.storageGB+'GB');
  };
  $('btn-preset-search').onclick=async()=>{
