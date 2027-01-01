@@ -45,6 +45,10 @@ details.card>div{padding:0 13px 13px}
 #device{position:absolute;left:0;top:0;transform-origin:0 0;isolation:isolate;transition:left .45s cubic-bezier(.32,.72,.24,1),top .45s cubic-bezier(.32,.72,.24,1),width .45s cubic-bezier(.32,.72,.24,1),height .45s cubic-bezier(.32,.72,.24,1),transform .45s cubic-bezier(.32,.72,.24,1)}
 .side-btn{position:absolute;z-index:1;background:linear-gradient(90deg,#4a5468,#1a1f2a);border:0;border-radius:4px;padding:0;touch-action:none;box-shadow:0 2px 8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);transition:left .45s cubic-bezier(.32,.72,.24,1),top .45s cubic-bezier(.32,.72,.24,1),width .45s,height .45s}
 .side-btn:active,.side-btn.held{background:linear-gradient(90deg,#6b7a96,#232a38)}
+#nav-bezel{position:absolute;z-index:6;display:none;align-items:center;justify-content:space-evenly}
+#nav-bezel button{flex:1;height:100%;background:none;border:0;padding:0;cursor:pointer;color:#d7deeb;opacity:.85;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none;-webkit-user-select:none}
+#nav-bezel button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+#nav-bezel button:active{opacity:1;transform:scale(.92)}
 #frame-body{position:absolute;inset:0;z-index:2;border-radius:var(--frame-radius);background:linear-gradient(145deg,#454e61,#11141b 38%,#2a3040 72%,#0b0e14);box-shadow:0 34px 90px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 0 3px rgba(0,0,0,.55)}
 #screen{position:absolute;z-index:3;overflow:hidden;border-radius:var(--screen-radius);background:#000;isolation:isolate;contain:paint;transition:left .45s,top .45s,width .45s,height .45s,border-radius .45s}
 #os-frame{position:absolute;inset:0;z-index:0;width:100%;height:100%;border:0;display:block;background:#000}
@@ -513,6 +517,13 @@ details.card>summary{min-height:44px;display:flex;align-items:center}
     </div>
 
     <div class="group">
+      <h3>下ベゼルの3ボタン</h3>
+      <label class="check-row"><input type="checkbox" id="nav-bezel-show"><span>戻る・ホーム・履歴を下ベゼルに置く<small>昔のスマホのように、画面の下のベゼルに物理ボタンとして付けます。下ベゼルはボタンが収まる太さまで自動で広がります。本体を回転させると一緒に回ります。</small></span></label>
+      <label class="f" for="nav-bezel-order">並び順</label>
+      <select id="nav-bezel-order"><option value="back-home-recents">戻る・ホーム・履歴</option><option value="recents-home-back">履歴・ホーム・戻る</option></select>
+    </div>
+
+    <div class="group">
       <h3>モデルでプリセットを探す</h3>
       <p class="hint">paaosstoreの登録モデルから機種構成を適用します。通常は適用時に、そのモデル向けOSも自動で割り振られます。電源を切らずに編集モードで起動中に適用した場合は、再起動を避けるためOSの自動割り振りを行いません。</p>
       <label class="f" for="preset-model">モデル名</label>
@@ -842,6 +853,11 @@ details.card>summary{min-height:44px;display:flex;align-items:center}
           <div class="fold-shade" id="fold-right-shade"></div>
         </div>
         <div id="frame-edge"></div>
+        <div id="nav-bezel">
+          <button type="button" data-nav="back" title="戻る" aria-label="戻る"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7z"/></svg></button>
+          <button type="button" data-nav="home" title="ホーム" aria-label="ホーム"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></button>
+          <button type="button" data-nav="recents" title="履歴" aria-label="履歴"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
+        </div>
         <div class="fold-face fold-backface" id="fold-right-back" style="display:none"></div>
         <div class="fold-edge" data-redge="l" style="display:none"></div><div class="fold-edge" data-redge="r" style="display:none"></div>
         <div class="fold-edge fold-edge-h" data-redge="t" style="display:none"></div><div class="fold-edge fold-edge-h" data-redge="b" style="display:none"></div>
@@ -922,7 +938,7 @@ function normalizeCfg(c){c=Object.assign(defaultConfig(),c||{});
  /* 自動アップデートは既定ON。旧既定OFFで保存された構成も一度だけONへ移行する
     （移行後は手でOFFにすればそのまま維持。手で選んだOSは自動更新対象外） */
  if(!c.uefi.autoUpdateDefaultV2){c.uefi.autoUpdate=true;c.uefi.autoUpdateDefaultV2=true;}
- c.settings=Object.assign(defaultConfig().settings,c.settings);c.os=Object.assign(defaultConfig().os,c.os);
+ c.settings=Object.assign(defaultConfig().settings,c.settings);c.settings.navButtons=Object.assign({show:false,order:'back-home-recents'},c.settings.navButtons||{});c.os=Object.assign(defaultConfig().os,c.os);
  c.bootGif=Object.assign(defaultConfig().bootGif,c.bootGif);c.custom=Object.assign(structuredClone(DEFAULT_CUSTOM),c.custom);
  c.custom.cameraX=clamp(c.custom.cameraX==null?0:c.custom.cameraX,-160,160);
  c.custom.foldDisplays={main:Object.assign({},DEFAULT_FOLD_DISPLAYS.main,(c.custom.foldDisplays||{}).main),
@@ -977,6 +993,7 @@ function orientedDevice(angleOverride){const d=structuredClone(device());const r
    cameraSize:act.cameraSize,cameraOffset:act.cameraOffset,cameraX:act.cameraX,
    bezelTop:act.bezelTop==null?act.bezel:act.bezelTop,bezelBottom:act.bezelBottom==null?act.bezel:act.bezelBottom});
  }
+ d.navButtons=structuredClone(cfg.settings.navButtons||{show:false,order:'back-home-recents'});
  d.orientation=(rot===90||rot===270)?'landscape':'portrait';
  if(d.orientation==='landscape'&&d.height>d.width){[d.width,d.height]=[d.height,d.width];
   const sf=d.safe||{top:0,right:0,bottom:0,left:0};
@@ -1556,7 +1573,10 @@ function applyFoldDisplayPower(d){
 function renderDevice(angleOverride){
  const d=orientedDevice(angleOverride);const bezel=clamp(d.bezel,0,40);
  const bezelTop=clamp(d.bezelTop==null?bezel:d.bezelTop,0,90);
- const bezelBottom=clamp(d.bezelBottom==null?bezel:d.bezelBottom,0,90);
+ let bezelBottom=clamp(d.bezelBottom==null?bezel:d.bezelBottom,0,90);
+ const navBtns=cfg.settings.navButtons||{show:false};
+ const navShow=!!navBtns.show&&d.type!=='tv'&&d.type!=='desktop'&&d.type!=='watch';
+ if(navShow)bezelBottom=Math.max(bezelBottom,46);
  const rot=d.rotation||0;
  const isFold3d=d.type==='fold'&&(rot===0||rot===180);
  const stage=$('stage');const availW=Math.max(220,stage.clientWidth-44),availH=Math.max(220,stage.clientHeight-64);
@@ -1674,6 +1694,7 @@ function renderDevice(angleOverride){
   layoutGuest(d,g,angle,mainY,subX,subY,fitScale);
   /* 物理ボタン: 右パネル側面（厚みの面）に付く。アクションは左パネル外側 */
   layoutFoldButtons(d,g,angle);
+  $('nav-bezel').style.display='none';
   applyFoldDisplayPower(d);
   $('btn-rotate').textContent='回転 '+rot+'°';
   $('toolbar-title').textContent=d.name+' · '+d.width+'×'+d.height;
@@ -1773,6 +1794,12 @@ function renderDevice(angleOverride){
   cam.style.clipPath='path("M0 0 H'+tw+' C'+tw+' '+Math.round(th*.55)+' '+Math.round(tw*.78)+' '+th+' '+Math.round(tw/2)+' '+th+' C'+Math.round(tw*.22)+' '+th+' 0 '+Math.round(th*.55)+' 0 0 Z")';camCenter(tw,th,0);}
  else if(d.camera==='island'){cam.style.clipPath='none';cam.style.borderRadius='99px';camCenter(Math.round(camSize*6.1),Math.round(camSize*1.7),camOff);}
  else if(d.camera==='notch'){cam.style.clipPath='none';cam.style.borderRadius='0 0 20px 20px';camCenter(Math.round(camSize*8.4),Math.round(camSize*1.4),0);}
+ const navEl=$('nav-bezel');
+ if(navShow){navEl.style.display='flex';
+  navEl.style.left=bezel+'px';navEl.style.width=ow+'px';
+  navEl.style.top=(bezelTop+oh)+'px';navEl.style.height=bezelBottom+'px';
+  navEl.style.flexDirection=navBtns.order==='recents-home-back'?'row-reverse':'row';
+ }else navEl.style.display='none';
  $('btn-rotate').textContent='回転 '+rot+'°';
  $('toolbar-title').textContent=d.name+' · '+d.width+'×'+d.height;
  $('device-summary').textContent=d.maker+' / '+d.type+' / '+d.width+'×'+d.height+' @'+d.refreshRate+'Hz / '+d.cpu+' / RAM '+d.ramGB+'GB / '+d.storageGB+'GB';
@@ -2509,6 +2536,16 @@ bindHold($('side-vol-down'),{onPress:()=>volumeButton(-1),onRepeat:()=>volumeBut
 bindHold($('side-action'),{onPress:()=>{if(Power.state==='running')osButton('action','press');}});
 $('btn-vol-up').onclick=()=>volumeButton(1);
 $('btn-vol-down').onclick=()=>volumeButton(-1);
+$('nav-bezel-show').onchange=e=>{cfg.settings.navButtons.show=e.target.checked;saveCfg();renderDevice();sendDevice();};
+$('nav-bezel-order').onchange=e=>{cfg.settings.navButtons.order=e.target.value;saveCfg();renderDevice();};
+document.querySelectorAll('#nav-bezel button').forEach(b=>{
+ let timer=null,long=false;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();long=false;
+  timer=setTimeout(()=>{long=true;if(Power.state==='running')osButton(b.dataset.nav,'longpress');},500);});
+ b.addEventListener('pointerup',()=>{clearTimeout(timer);
+  if(!long&&Power.state==='running')osButton(b.dataset.nav,'press');});
+ b.addEventListener('pointercancel',()=>clearTimeout(timer));
+ b.addEventListener('contextmenu',e=>e.preventDefault());});
 $('btn-back').onclick=()=>{if(Power.state==='running')osButton('back','press');};
 $('btn-home').onclick=()=>{if(Power.state==='running')osButton('home','press');};
 $('btn-recents').onclick=()=>{if(Power.state==='running')osButton('recents','press');};
@@ -2781,6 +2818,8 @@ $('storage-mode').value=cfg.storage.mode;
   $(pre+'-camera-x').value=clamp(v.cameraX==null?0:v.cameraX,-160,160);});
  $('c-thickness').value=c.thickness==null?18:c.thickness;$('c-hinge-gap').value=c.hingeGap==null?6:c.hingeGap;
  $('fold-displays').style.display=c.type==='fold'?'block':'none';}
+ const nb=cfg.settings.navButtons||{show:false,order:'back-home-recents'};
+ $('nav-bezel-show').checked=!!nb.show;$('nav-bezel-order').value=nb.order||'back-home-recents';
  syncBatteryUi();syncFoldUi();
  applyBrightnessLayer();
 }
