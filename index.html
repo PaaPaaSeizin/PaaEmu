@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>PaaEmu｜機種とOSを別々に選べるエミュレーター</title>
-<meta name="description" content="PaaEmuはブラウザで動くエミュレーターです。機種とOSを別々に選べて、電源ボタンの長押しからUEFI画面を経て起動します。">
+<meta name="description" content="PaaEmuはブラウザで動くエミュレーター風のツールです。機種とOSを別々に選べて、PaaOS以外のOSも入れて動かせます。PaaOSは標準で対応しています。">
 <!--
   ============================================================
   PaaEmu 紹介ページ（単一HTML / 外部依存なし / オフライン可）
@@ -178,10 +178,10 @@ section.paper{background:var(--paper)}
 <section id="hero" class="pin light" data-theme="light" aria-label="PaaEmu 紹介">
   <div class="pin-sticky hero-sticky">
     <div class="hero-head" id="heroHead">
-      <p class="eyebrow">ブラウザで動くエミュレーター</p>
+      <p class="eyebrow">ブラウザで動くエミュレーター風ツール</p>
       <h1>PaaEmu</h1>
-      <p class="tagline">機種とOSを別々に選べるエミュレーター</p>
-      <p class="lede sub">機種を選んで電源ボタンを長押しするとUEFI画面が出ます。OSが起動したらロック画面を解除して使います。</p>
+      <p class="tagline">機種とOSを別々に選べるエミュレーター風ツール</p>
+      <p class="lede sub">機種を選んで電源ボタンを長押しするとUEFI画面が出ます。PaaOSは標準で対応していますが、他のOSも入れて動かせます。</p>
       <div class="hero-cta">
         <a class="btn btn-solid magnet" data-dl href="PaaEmu.html" download="PaaEmu.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
@@ -448,7 +448,7 @@ section.paper{background:var(--paper)}
     <div class="sep-head">
       <p class="eyebrow">機種とOSの分離</p>
       <h2>機種とOSは別々に選べる</h2>
-      <p class="lede">PaaEmuでは機種の枠とOSが分かれています。同じOSを別の機種で動かすことも、同じ機種に別のOSを入れることもできます。</p>
+      <p class="lede">PaaEmuでは機種の枠とOSが分かれています。PaaOS専用ではないので、他のOSも入れて動かせます。PaaOSは標準で対応しています。</p>
     </div>
     <div class="sep-stage" id="sepStage">
       <div class="sep-labels">
@@ -458,7 +458,7 @@ section.paper{background:var(--paper)}
       </div>
       <div class="sep-label right" data-sep-label>
         <b>OS</b>
-        <span>PaaOSは全画面で動きます。輝度や音量や回転やストレージはpostMessageでデバイスとやり取りします。</span>
+        <span>OSは全画面で動きます。対応しているOSは輝度や音量や回転やストレージをpostMessageでデバイスとやり取りします。PaaOSは標準で対応しています。</span>
       </div>
       </div>
       <div class="sep-device" role="img" aria-label="デバイスの枠とOS画面が分離するイメージ図">
@@ -571,8 +571,8 @@ section.paper{background:var(--paper)}
   <div class="pin-sticky morph-sticky">
     <div class="morph-head">
       <p class="eyebrow">対応機種</p>
-      <h2>機種の形に合わせてOSの表示が変わる</h2>
-      <p class="lede">プリセットを選ぶことも細かくカスタムすることもできます。ノッチやパンチホールの位置は機種ごとに設定できます。</p>
+      <h2>スマホからTVやウォッチまで機種を選べる</h2>
+      <p class="lede">プリセットを選ぶことも細かくカスタムすることもできます。OSは機種の形で自動では変わりません。TVにはTV向けのOSを入れる形です。</p>
     </div>
     <div class="morph-stage" id="morphStage">
       <div class="device" id="morphDevice" role="img" aria-label="スマホ・タブレット・TV・ウォッチ・折りたたみに形を変えるデバイスのイメージ図">
@@ -809,7 +809,7 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
     <div class="scene-head reveal">
       <p class="eyebrow">物理ボタンとバッテリー</p>
       <h2>物理ボタンとバッテリーが<br>実際に効く</h2>
-      <p class="lede">ボタンは表示だけの飾りではありません。押せば反応しますし、バッテリーが減れば電源が切れます。設定した状態はOSの中まで届きます。</p>
+      <p class="lede">ボタンは表示だけの飾りではありません。押せば反応しますし、バッテリーが減れば電源が切れます。設定した状態は対応しているOSの中まで届きます。</p>
     </div>
     <div class="hw-grid">
       <article class="hw-card tilt reveal">
@@ -827,17 +827,17 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
       <article class="hw-card tilt reveal d2">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.1" fill="currentColor" stroke="none"/><path d="m3.5 3.5 17 17"/></svg></div>
         <h3>オフライン</h3>
-        <p>オフラインに切り替えるとOSの中の通信も実際に止まります。表示だけが変わるわけではありません。</p>
+        <p>オフラインに切り替えると対応しているOSの通信も実際に止まります。表示だけが変わるわけではありません。</p>
       </article>
       <article class="hw-card tilt reveal">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg></div>
         <h3>輝度と音量</h3>
-        <p>輝度と音量はデバイス側の状態です。postMessageでOSへ渡るのでOSの表示も合わせて変わります。</p>
+        <p>輝度と音量はデバイス側の状態です。対応しているOSはpostMessageで受け取って表示を合わせます。</p>
       </article>
       <article class="hw-card tilt reveal d1">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M19.5 8.5a7.5 7.5 0 0 1 1 5M4.5 15.5a7.5 7.5 0 0 1-1-5"/></svg></div>
         <h3>画面回転</h3>
-        <p>縦横の回転に対応しています。回転するとOSのレイアウトも組み直されます。</p>
+        <p>縦横の回転に対応しています。対応しているOSは回転に合わせてレイアウトを組み直します。</p>
       </article>
       <article class="hw-card tilt reveal d2">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></div>
@@ -854,7 +854,7 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
     <div class="scene-head reveal">
       <p class="eyebrow">ストレージ</p>
       <h2>ストレージの置き場所を選べる</h2>
-      <p class="lede">仮想ストレージとPCの実フォルダのどちらも使えます。OSから見える窓口はどちらも同じです。</p>
+      <p class="lede">仮想ストレージとPCの実フォルダのどちらも使えます。対応しているOSから見える窓口はどちらも同じです。</p>
     </div>
     <div class="diagram">
       <div class="dia-box reveal">
@@ -891,8 +891,8 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
   <div class="wrap">
     <div class="scene-head reveal">
       <p class="eyebrow">モデル別配信とアップデート</p>
-      <h2>モデルを選ぶと<br>OSも決まる</h2>
-      <p class="lede">paaosstoreのモデルプリセットを選ぶと構成とスペックとサイズとOSが自動で決まります。配信とアップデートもモデルごとに行われます。</p>
+      <h2>PaaOSを使う場合は<br>モデルでOSも決まる</h2>
+      <p class="lede">PaaOSを使う場合はpaaosstoreのモデルプリセットが使えます。選ぶと構成とスペックとサイズとOSが自動で決まります。</p>
     </div>
     <div class="flow">
       <article class="flow-step reveal">
@@ -946,7 +946,7 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
       <article class="how-step reveal d2">
         <p class="h-num">STEP 3</p>
         <h3>OSを入れる</h3>
-        <p>モデルを選んだ場合はOSも自動で決まります。自分で用意したOSを入れることもできます。</p>
+        <p>PaaOSのモデルを選んだ場合はOSも自動で決まります。自分で用意したOSを入れることもできます。</p>
       </article>
       <article class="how-step reveal d3">
         <p class="h-num">STEP 4</p>
@@ -992,7 +992,7 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
         PaaEmu.html をダウンロード
       </a>
     </div>
-    <p class="dl-note reveal">モデルを選んで追加するとOSも自動で決まります。あとは電源ボタンを長押しするだけです。</p>
+    <p class="dl-note reveal">PaaOSのモデルを選んで追加するとOSも自動で決まります。他のOSは自分で入れて使います。</p>
   </div>
 </section>
 
@@ -1002,12 +1002,12 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
     <div class="foot-grid">
       <div>
         <p class="foot-brand">PaaEmu</p>
-        <p>機種とOSを別々に選べるブラウザ用エミュレーターです。PaaOSとPaa TV OSとPaa Watch OSが同じシステムで動きます。</p>
+        <p>機種とOSを別々に選べるエミュレーター風ツールです。PaaOSは標準で対応していますが、PaaOS専用ではありません。他のOSも入れて動かせます。</p>
       </div>
       <ul class="foot-guests">
-        <li><b>PaaOS</b> — スマホ・タブレット・折りたたみ向けのOS</li>
-        <li><b>Paa TV OS</b> — テレビ向けUI。中身はPaaOSと同じシステム</li>
-        <li><b>Paa Watch OS</b> — 198×242・dpi320・角丸58に最適化したウォッチ向け</li>
+        <li><b>PaaOS</b> — 標準で対応しているOSです。スマホ・タブレット・折りたたみ向けです</li>
+        <li><b>Paa TV OS</b> — テレビ向けに調整したOSです</li>
+        <li><b>Paa Watch OS</b> — ウォッチ向けに調整したOSです</li>
       </ul>
     </div>
     <p class="foot-notes">
@@ -1228,9 +1228,9 @@ var morphDesc = document.getElementById("morphDesc");
 var morphDots = Array.prototype.slice.call(document.querySelectorAll("#morphDots i"));
 var shapes = [
   { w:280, h:560, r:48, name:"スマートフォン", desc:"パンチホールと物理ボタンとロック画面がある基本の形です。" },
-  { w:470, h:620, r:36, name:"タブレット", desc:"画面が広いのでアイコンとクイックパネルの間隔も広くなります。" },
-  { w:760, h:428, r:18, name:"TV", desc:"横長のバナー行をキーボードで操作します。Paa TV OS向けの形です。" },
-  { w:238, h:292, r:72, name:"ウォッチ", desc:"198×242でdpiは320です。文字盤と日常ツールだけを載せています。" },
+  { w:470, h:620, r:36, name:"タブレット", desc:"タブレット向けに調整したOSを入れて使います。画面の広さは機種側で決まります。" },
+  { w:760, h:428, r:18, name:"TV", desc:"TV向けに調整したOSを入れて使います。Paa TV OSもその1つです。" },
+  { w:238, h:292, r:72, name:"ウォッチ", desc:"198×242でdpiは320です。ウォッチ向けに調整したOSを入れて使います。" },
   { w:540, h:600, r:34, name:"折りたたみ", desc:"ヒンジ角は0度から180度まで変えられます。開閉しても再起動しません。" }
 ];
 
