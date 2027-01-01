@@ -774,6 +774,7 @@ section.paper{background:var(--paper)}
 #download h2{font-size:clamp(44px,8vw,88px);letter-spacing:-.03em}
 #download .lede{margin:24px auto 0;max-width:600px}
 .dl-cta{margin-top:48px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.dl-cta-sub{margin-top:16px}
 .dl-note{margin-top:32px;font-size:14px;line-height:1.8;color:var(--ink2)}
 .dl-note code{font-family:var(--mono);font-size:13px;background:var(--paper);border:1px solid var(--line-l);border-radius:6px;padding:1px 7px}
 footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -973,6 +974,12 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
       <a class="btn btn-solid magnet" data-dl href="PaaEmu.html" download="PaaEmu.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
         PaaEmu.html をダウンロード
+      </a>
+    </div>
+    <div class="dl-cta dl-cta-sub reveal">
+      <a class="btn btn-ghost magnet" href="PaaEmu-OS-Developer-Docs.zip" download="PaaEmu-OS-Developer-Docs.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
+        OS開発者向け仕様書をダウンロード
       </a>
     </div>
     <p class="dl-note reveal">PaaOSのモデルを選ぶとOSも自動で決まります。他のOSも入れて使えます。</p>
