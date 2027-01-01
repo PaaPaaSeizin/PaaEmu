@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>PaaEmu — デバイスとOSを、分けて動かす。</title>
-<meta name="description" content="PaaEmuは、機種とOSを分離してブラウザで動かすエミュレーター。UEFIブート、物理ボタン、バッテリー、ストレージまで、実機の作法で。">
+<title>PaaEmu｜機種とOSを別々に選べるエミュレーター</title>
+<meta name="description" content="PaaEmuはブラウザで動くエミュレーターです。機種とOSを別々に選べて、電源ボタンの長押しからUEFI画面を経て起動します。">
 <!--
   ============================================================
   PaaEmu 紹介ページ（単一HTML / 外部依存なし / オフライン可）
@@ -180,8 +180,8 @@ section.paper{background:var(--paper)}
     <div class="hero-head" id="heroHead">
       <p class="eyebrow">ブラウザで動くエミュレーター</p>
       <h1>PaaEmu</h1>
-      <p class="tagline">デバイスとOSを、分けて動かす。</p>
-      <p class="lede sub">機種を選んで、電源を長押し。UEFIから起動して、ロック画面の先へ。実機の作法そのままに、ブラウザの中で。</p>
+      <p class="tagline">機種とOSを別々に選べるエミュレーター</p>
+      <p class="lede sub">機種を選んで電源ボタンを長押しするとUEFI画面が出ます。OSが起動したらロック画面を解除して使います。</p>
       <div class="hero-cta">
         <a class="btn btn-solid magnet" data-dl href="PaaEmu.html" download="PaaEmu.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
@@ -224,9 +224,9 @@ section.paper{background:var(--paper)}
       </div>
       </div>
       <div class="hero-captions" aria-hidden="true">
-        <div class="hero-cap" data-cap="0"><b>まずは、電源を長押し。</b><span>最初は電源OFF。実機と同じところから始まります。</span></div>
-        <div class="hero-cap" data-cap="1"><b>UEFIを経て、OSが起動。</b><span>起動画面はOS自身が出します。エミュレーターは起こすだけ。</span></div>
-        <div class="hero-cap" data-cap="2"><b>ロック画面の先に、ホーム。</b><span>スマホも、タブレットも、TVも、ウォッチも。</span></div>
+        <div class="hero-cap" data-cap="0"><b>まずは電源ボタンを長押し</b><span>最初は電源OFFの状態です。実機と同じところから始まります。</span></div>
+        <div class="hero-cap" data-cap="1"><b>UEFI画面のあとにOSが起動</b><span>起動画面はOS自身が出します。エミュレーターはOSを起こすだけです。</span></div>
+        <div class="hero-cap" data-cap="2"><b>ロック画面を解除するとホーム画面</b><span>スマホ・タブレット・TV・ウォッチ・折りたたみに対応しています。</span></div>
       </div>
       <div class="scroll-hint" id="scrollHint" aria-hidden="true">SCROLL<i></i></div>
     </div>
@@ -446,19 +446,19 @@ section.paper{background:var(--paper)}
 <section id="separation" class="pin dark" data-theme="dark" aria-label="デバイスとOSの分離">
   <div class="pin-sticky sep-sticky">
     <div class="sep-head">
-      <p class="eyebrow">UTM風の分離構成</p>
-      <h2>機種とOSは、別々のもの。</h2>
-      <p class="lede">PaaEmuはデバイスの「枠」と、そこで動くOSを切り離しました。同じOSを別の機種で。同じ機種に、別のOSを。</p>
+      <p class="eyebrow">機種とOSの分離</p>
+      <h2>機種とOSは別々に選べる</h2>
+      <p class="lede">PaaEmuでは機種の枠とOSが分かれています。同じOSを別の機種で動かすことも、同じ機種に別のOSを入れることもできます。</p>
     </div>
     <div class="sep-stage" id="sepStage">
       <div class="sep-labels">
       <div class="sep-label left" data-sep-label>
         <b>デバイス</b>
-        <span>形状・解像度・DPI・カメラ位置・物理ボタン・バッテリー。機種としての振る舞いは、エミュレーター側が持つ。</span>
+        <span>形状や解像度やDPIはエミュレーター側で決まります。カメラ位置と物理ボタンとバッテリーも同じです。</span>
       </div>
       <div class="sep-label right" data-sep-label>
         <b>OS</b>
-        <span>PaaOSは全画面・枠なしで動く。輝度・音量・回転・ストレージは postMessage でデバイスとやり取りする。</span>
+        <span>PaaOSは全画面で動きます。輝度や音量や回転やストレージはpostMessageでデバイスとやり取りします。</span>
       </div>
       </div>
       <div class="sep-device" role="img" aria-label="デバイスの枠とOS画面が分離するイメージ図">
@@ -495,17 +495,17 @@ section.paper{background:var(--paper)}
     <div class="wrap boot-grid">
       <div class="boot-copy">
         <p class="eyebrow">UEFIブート</p>
-        <h2>電源を入れる、<br>という体験から。</h2>
-        <p class="lede">最初は電源OFF。長押しで入れて、UEFIを経て、OSが起きる。近道はありません。それが実機だからです。</p>
+        <h2>電源ボタンの長押しから<br>起動する</h2>
+        <p class="lede">最初は電源OFFです。電源ボタンを長押しするとUEFI画面が出て、そのあとOSが起動します。起動を飛ばす近道はありません。</p>
         <ol class="boot-steps" id="bootSteps">
-          <li data-step="0"><span class="num">1</span><div><b>電源OFF</b><span>開いた直後は、まだ何も起きていない。</span></div></li>
-          <li data-step="1"><span class="num">2</span><div><b>電源を長押し</b><span>長押しでON。単押しはスリープの切り替えに使う。</span></div></li>
-          <li data-step="2"><span class="num">3</span><div><b>UEFI画面 — 最初の3秒</b><span>この3秒間に電源ボタンを押すとUEFI設定へ。OSから直接は行けない。</span></div></li>
-          <li data-step="3"><span class="num">4</span><div><b>OSの起動画面</b><span>起動画面はOS自身が出す。OSが入っていなければ、ブートメディアの案内が出る。</span></div></li>
-          <li data-step="4"><span class="num">5</span><div><b>ロック画面</b><span>起動直後も、スリープ復帰後も、まずはロック画面から。</span></div></li>
-          <li data-step="5"><span class="num">6</span><div><b>ホーム</b><span>解除して、ようやくホームへ。</span></div></li>
+          <li data-step="0"><span class="num">1</span><div><b>電源OFF</b><span>開いた直後は何も表示されません。</span></div></li>
+          <li data-step="1"><span class="num">2</span><div><b>電源を長押し</b><span>長押しで電源が入ります。単押しはスリープの切り替えです。</span></div></li>
+          <li data-step="2"><span class="num">3</span><div><b>UEFI画面 — 最初の3秒</b><span>この3秒間に電源ボタンを押すとUEFI設定が開きます。OSからは直接開けません。</span></div></li>
+          <li data-step="3"><span class="num">4</span><div><b>OSの起動画面</b><span>起動画面はOS自身が出します。OSが入っていない場合はブートメディアの案内が出ます。</span></div></li>
+          <li data-step="4"><span class="num">5</span><div><b>ロック画面</b><span>起動した直後もスリープから戻った直後もロック画面が出ます。</span></div></li>
+          <li data-step="5"><span class="num">6</span><div><b>ホーム</b><span>ロックを解除するとホーム画面になります。</span></div></li>
         </ol>
-        <p class="boot-note">再起動はエミュレーターごと再起動します。「再読み込み」でごまかさないのも、現実に寄せるためです。</p>
+        <p class="boot-note">再起動するとエミュレーターごと再起動します。OSだけを読み込み直す操作はありません。</p>
       </div>
       <div class="boot-device-wrap">
         <div class="boot-device-scale" id="bootDeviceScale">
@@ -570,9 +570,9 @@ section.paper{background:var(--paper)}
 <section id="devices" class="pin dark" data-theme="dark" aria-label="対応する機種の形">
   <div class="pin-sticky morph-sticky">
     <div class="morph-head">
-      <p class="eyebrow">機種いろいろ</p>
-      <h2>形が変われば、OSの見え方も変わる。</h2>
-      <p class="lede">プリセットから細かいカスタム構成まで。ノッチやパンチホールの位置も、機種ごとに設定できます。</p>
+      <p class="eyebrow">対応機種</p>
+      <h2>機種の形に合わせてOSの表示が変わる</h2>
+      <p class="lede">プリセットを選ぶことも細かくカスタムすることもできます。ノッチやパンチホールの位置は機種ごとに設定できます。</p>
     </div>
     <div class="morph-stage" id="morphStage">
       <div class="device" id="morphDevice" role="img" aria-label="スマホ・タブレット・TV・ウォッチ・折りたたみに形を変えるデバイスのイメージ図">
@@ -668,7 +668,7 @@ section.paper{background:var(--paper)}
     </div>
     <div class="morph-meta" aria-live="off">
       <b id="morphName">スマートフォン</b>
-      <span id="morphDesc">パンチホール、物理ボタン、ロック画面。いちばん基本の形。</span>
+      <span id="morphDesc">パンチホールと物理ボタンとロック画面がある基本の形です。</span>
       <div class="morph-dots" id="morphDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     </div>
     <ul class="morph-specs">
@@ -804,45 +804,45 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
 </style>
 
 <!-- ============ 5. HARDWARE (white) ============ -->
-<section id="hardware" class="scene light" data-theme="light" aria-label="現実のハードウェア感">
+<section id="hardware" class="scene light" data-theme="light" aria-label="物理ボタンとバッテリー">
   <div class="wrap">
     <div class="scene-head reveal">
-      <p class="eyebrow">現実のハードウェア感</p>
-      <h2>ボタンも、電池も、<br>ちゃんと効く。</h2>
-      <p class="lede">表示だけの飾りは置かない。押せば反応し、減れば切れる。設定した状態は、OSの中まで届きます。</p>
+      <p class="eyebrow">物理ボタンとバッテリー</p>
+      <h2>物理ボタンとバッテリーが<br>実際に効く</h2>
+      <p class="lede">ボタンは表示だけの飾りではありません。押せば反応しますし、バッテリーが減れば電源が切れます。設定した状態はOSの中まで届きます。</p>
     </div>
     <div class="hw-grid">
       <article class="hw-card tilt reveal">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/></svg></div>
         <h3>物理ボタン</h3>
-        <p>電源は単押しでスリープ、長押しで電源メニュー。音量ボタンも実物どおり。キーボードなら <kbd>Ctrl</kbd>+<kbd>P</kbd> が電源（長押し対応）、<kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> が音量です。</p>
+        <p>電源ボタンは単押しでスリープ、長押しで電源メニューです。音量ボタンも同じように動きます。キーボードなら <kbd>Ctrl</kbd>+<kbd>P</kbd> が電源（長押し対応）、<kbd>Ctrl</kbd>+<kbd>=</kbd> / <kbd>Ctrl</kbd>+<kbd>-</kbd> が音量です。</p>
       </article>
       <article class="hw-card tilt reveal d1">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="17" height="8" rx="2.5"/><path d="M22 11v2"/><path d="M11 9.5 8.8 12.4h2.4L9 15"/></svg></div>
         <h3>バッテリー</h3>
-        <p>残量・充電器・健康状態を設定でき、実際に反映されます。残量が0%になれば電源は落ちるし、0%では入りません。</p>
+        <p>残量と充電器と健康状態を設定できます。設定は実際に反映されます。残量が0%になると電源が落ちて、0%のままでは入りません。</p>
         <div class="batt-bar" aria-hidden="true"><i></i></div>
         <div class="batt-meta" aria-hidden="true"><span>72%</span><span>充電中</span></div>
       </article>
       <article class="hw-card tilt reveal d2">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.1" fill="currentColor" stroke="none"/><path d="m3.5 3.5 17 17"/></svg></div>
         <h3>オフライン</h3>
-        <p>オフラインに切り替えると、表示が変わるだけではありません。OSの中の通信も実際に止まります。</p>
+        <p>オフラインに切り替えるとOSの中の通信も実際に止まります。表示だけが変わるわけではありません。</p>
       </article>
       <article class="hw-card tilt reveal">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg></div>
         <h3>輝度と音量</h3>
-        <p>輝度・音量はデバイス側の状態として持ち、postMessageでOSへ渡ります。OSの表示もそれに追従します。</p>
+        <p>輝度と音量はデバイス側の状態です。postMessageでOSへ渡るのでOSの表示も合わせて変わります。</p>
       </article>
       <article class="hw-card tilt reveal d1">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M19.5 8.5a7.5 7.5 0 0 1 1 5M4.5 15.5a7.5 7.5 0 0 1-1-5"/></svg></div>
         <h3>画面回転</h3>
-        <p>縦横の回転にも対応。回転すれば、OSのレイアウトも実機のように組み直されます。</p>
+        <p>縦横の回転に対応しています。回転するとOSのレイアウトも組み直されます。</p>
       </article>
       <article class="hw-card tilt reveal d2">
         <div class="hw-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></div>
         <h3>細かい構成</h3>
-        <p>比率・解像度・CPU・RAM・ストレージまでカスタムでき、設定は即保存・即反映。プリセットから始めて、詰めていけます。</p>
+        <p>比率や解像度やCPUやRAMやストレージをカスタムできます。設定はすぐに保存されて反映されます。</p>
       </article>
     </div>
   </div>
@@ -853,13 +853,13 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
   <div class="wrap">
     <div class="scene-head reveal">
       <p class="eyebrow">ストレージ</p>
-      <h2>中身は、どこに置くか選べる。</h2>
-      <p class="lede">仮想ストレージでも、PCの実フォルダでも。OSから見える窓口は、どちらも同じひとつです。</p>
+      <h2>ストレージの置き場所を選べる</h2>
+      <p class="lede">仮想ストレージとPCの実フォルダのどちらも使えます。OSから見える窓口はどちらも同じです。</p>
     </div>
     <div class="diagram">
       <div class="dia-box reveal">
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-13"/><path d="M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8"/></svg>仮想ストレージ</h3>
-        <p>マシンごとに分離された仮想ディスク。ブラウザの中だけで完結します。</p>
+        <p>マシンごとに分かれた仮想ディスクです。ブラウザの中だけで完結します。</p>
         <ul>
           <li>マシンごとに中身が分かれる</li>
           <li>保存先を指定して、複数ファイルをまとめてアップロード</li>
@@ -875,7 +875,7 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
       </div>
       <div class="dia-box reveal d2">
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>実フォルダ</h3>
-        <p>File System Access API に対応したブラウザでは、PCの実フォルダをそのままマシンのストレージにできます。</p>
+        <p>File System Access APIに対応したブラウザではPCの実フォルダをそのまま使えます。</p>
         <ul>
           <li>boot中に読み込み、ロック解除前から壁紙などを準備</li>
           <li>OS側のアクセス方法は仮想ストレージと同一</li>
@@ -891,14 +891,14 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
   <div class="wrap">
     <div class="scene-head reveal">
       <p class="eyebrow">モデル別配信とアップデート</p>
-      <h2>モデルを選べば、<br>中身まで決まる。</h2>
-      <p class="lede">paaosstoreのモデルプリセットを選ぶと、構成・スペック・サイズ・OSが自動で決まります。配信もアップデートも、モデルごとに。</p>
+      <h2>モデルを選ぶと<br>OSも決まる</h2>
+      <p class="lede">paaosstoreのモデルプリセットを選ぶと構成とスペックとサイズとOSが自動で決まります。配信とアップデートもモデルごとに行われます。</p>
     </div>
     <div class="flow">
       <article class="flow-step reveal">
         <p class="f-num">01</p>
         <h3>プリセットを選ぶ</h3>
-        <p>paaosstoreに登録されたモデル一覧から選択。形状と仕様のマシンがそのまま追加されます。</p>
+        <p>paaosstoreに登録されたモデル一覧から選びます。形状と仕様がそのままのマシンが追加されます。</p>
       </article>
       <article class="flow-step reveal d1">
         <p class="f-num">02</p>
@@ -908,18 +908,18 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
       <article class="flow-step reveal d2">
         <p class="f-num">03</p>
         <h3>アップデート確認</h3>
-        <p>自動アップデートは既定OFF。ONでも確認するのはstore由来のOSだけです。</p>
+        <p>自動アップデートは最初からONです。確認するのはstoreから取得したOSだけです。</p>
       </article>
       <article class="flow-step reveal d3">
         <p class="f-num">04</p>
         <h3>勝手に上書きしない</h3>
-        <p>ローカルで自分で選んだOSを、storeから取得して置き換えることはありません。</p>
+        <p>自分で選んだOSはstoreから取得したOSで置き換わりません。</p>
       </article>
     </div>
     <div class="flow-note">
       <div class="dia-box reveal">
         <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V6Z"/><path d="m9 11.5 2.2 2.2L15.5 9.4"/></svg>従来方式との互換</h3>
-        <p>ハードウェアとOSが一体だった従来方式も奥に残っています。新方式のアップデートを従来方式のOSへ配信することはなく、互換性は守られます。</p>
+        <p>ハードウェアとOSが一体だった従来方式も残っています。新方式のアップデートは従来方式のOSへ配信されません。</p>
       </div>
     </div>
   </div>
@@ -930,34 +930,34 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
   <div class="wrap">
     <div class="scene-head reveal">
       <p class="eyebrow">操作方法</p>
-      <h2>開いて、選んで、<br>電源を長押し。</h2>
+      <h2>ダウンロードして開くだけで使える</h2>
     </div>
     <div class="how-steps">
       <article class="how-step reveal">
         <p class="h-num">STEP 1</p>
         <h3>PaaEmu.html を開く</h3>
-        <p>単一HTMLなので、ブラウザで開くだけ。インストールは要りません。</p>
+        <p>単一HTMLファイルなのでブラウザで開くだけで使えます。インストールは要りません。</p>
       </article>
       <article class="how-step reveal d1">
         <p class="h-num">STEP 2</p>
         <h3>マシンを追加する</h3>
-        <p>プリセットやpaaosstoreのモデルから選ぶか、構成を細かくカスタムして追加します。</p>
+        <p>プリセットかpaaosstoreのモデルから選んで追加します。構成を細かくカスタムすることもできます。</p>
       </article>
       <article class="how-step reveal d2">
         <p class="h-num">STEP 3</p>
         <h3>OSを入れる</h3>
-        <p>モデル選択ならOSも自動で。自分で用意したOSを入れることもできます。</p>
+        <p>モデルを選んだ場合はOSも自動で決まります。自分で用意したOSを入れることもできます。</p>
       </article>
       <article class="how-step reveal d3">
         <p class="h-num">STEP 4</p>
         <h3>電源を長押し</h3>
-        <p>UEFIの3秒を経てOSが起動。ロック画面を解除すればホームです。</p>
+        <p>UEFI画面が3秒出たあとにOSが起動します。ロック画面を解除するとホーム画面です。</p>
       </article>
     </div>
     <div class="keys">
       <div class="reveal">
         <h3>キーボードショートカット</h3>
-        <p class="keys-lede">物理ボタンはキーボードからも。電源は長押しまで再現します。</p>
+        <p class="keys-lede">物理ボタンはキーボードからも操作できます。電源ボタンの長押しも再現しています。</p>
         <table class="key-table">
           <tr><th scope="row">電源（長押し対応）</th><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td></tr>
           <tr><th scope="row">音量プラス</th><td><kbd>Ctrl</kbd> + <kbd>=</kbd></td></tr>
@@ -968,12 +968,12 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
       </div>
       <div class="reveal d1">
         <h3>仮想マシンの管理</h3>
-        <p class="keys-lede">マシンは複数持てます。構成はファイルで持ち運べます。</p>
+        <p class="keys-lede">マシンは複数持てます。構成はファイルに書き出して持ち運べます。</p>
         <ul class="vm-list">
-          <li><b>複数管理</b> — 機種の違うマシンを並べて持てる</li>
-          <li><b>構成の書き出し / 読み込み</b> — 設定をファイルで保存・復元</li>
-          <li><b>起動中の変更は電源OFF後に反映</b> — 機種やストレージ方式の切り替えは、実機と同じく止めてから</li>
-          <li><b>電源OFF時は音量も無反応</b> — 細部まで現実に寄せる</li>
+          <li><b>複数管理</b> — 機種の違うマシンを並べて持てます</li>
+          <li><b>構成の書き出し / 読み込み</b> — 設定をファイルで保存して復元できます</li>
+          <li><b>起動中の変更は電源OFF後に反映</b> — 機種やストレージ方式の切り替えは電源を切ってから行います</li>
+          <li><b>電源OFF時は音量も無反応</b> — 電源が切れている間は音量ボタンも反応しません</li>
         </ul>
       </div>
     </div>
@@ -984,15 +984,15 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
 <section id="download" class="light beams" data-theme="light" aria-label="ダウンロード">
   <div class="wrap">
     <p class="eyebrow reveal">ダウンロード</p>
-    <h2 class="reveal d1">PaaEmuを、<br>手元に。</h2>
-    <p class="lede reveal d2">単一HTMLファイルです。ダウンロードしてブラウザで開けば、電源OFFのデバイスが待っています。</p>
+    <h2 class="reveal d1">PaaEmuをダウンロード</h2>
+    <p class="lede reveal d2">単一HTMLファイルです。ダウンロードしてブラウザで開くと電源OFFのデバイスが表示されます。</p>
     <div class="dl-cta reveal d3">
       <a class="btn btn-solid magnet" data-dl href="PaaEmu.html" download="PaaEmu.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>
         PaaEmu.html をダウンロード
       </a>
     </div>
-    <p class="dl-note reveal">モデルを選んで追加すれば、OSも自動で決まります。まずは電源を長押しするところから。</p>
+    <p class="dl-note reveal">モデルを選んで追加するとOSも自動で決まります。あとは電源ボタンを長押しするだけです。</p>
   </div>
 </section>
 
@@ -1002,7 +1002,7 @@ footer{background:var(--black);color:#a1a1a6;padding:72px 0 calc(48px + max(env(
     <div class="foot-grid">
       <div>
         <p class="foot-brand">PaaEmu</p>
-        <p>デバイスとOSを分けて動かす、ブラウザのエミュレーター。同じシステム基盤のゲストたちが、それぞれの形で動きます。</p>
+        <p>機種とOSを別々に選べるブラウザ用エミュレーターです。PaaOSとPaa TV OSとPaa Watch OSが同じシステムで動きます。</p>
       </div>
       <ul class="foot-guests">
         <li><b>PaaOS</b> — スマホ・タブレット・折りたたみ向けのOS</li>
@@ -1227,11 +1227,11 @@ var morphName = document.getElementById("morphName");
 var morphDesc = document.getElementById("morphDesc");
 var morphDots = Array.prototype.slice.call(document.querySelectorAll("#morphDots i"));
 var shapes = [
-  { w:280, h:560, r:48, name:"スマートフォン", desc:"パンチホール、物理ボタン、ロック画面。いちばん基本の形。" },
-  { w:470, h:620, r:36, name:"タブレット", desc:"広い画面では、アイコンもクイックパネルも間隔を取って並ぶ。" },
-  { w:760, h:428, r:18, name:"TV", desc:"横長のバナー行とキーボード操作。Paa TV OSの舞台。" },
-  { w:238, h:292, r:72, name:"ウォッチ", desc:"198×242・dpi320・角丸58。文字盤と日常ツールだけを載せる。" },
-  { w:540, h:600, r:34, name:"折りたたみ", desc:"ヒンジ角0〜180°に追従。開閉しても再起動はしない。" }
+  { w:280, h:560, r:48, name:"スマートフォン", desc:"パンチホールと物理ボタンとロック画面がある基本の形です。" },
+  { w:470, h:620, r:36, name:"タブレット", desc:"画面が広いのでアイコンとクイックパネルの間隔も広くなります。" },
+  { w:760, h:428, r:18, name:"TV", desc:"横長のバナー行をキーボードで操作します。Paa TV OS向けの形です。" },
+  { w:238, h:292, r:72, name:"ウォッチ", desc:"198×242でdpiは320です。文字盤と日常ツールだけを載せています。" },
+  { w:540, h:600, r:34, name:"折りたたみ", desc:"ヒンジ角は0度から180度まで変えられます。開閉しても再起動しません。" }
 ];
 
 function updateHero(p){
